@@ -1,3 +1,14 @@
+<!-- BLENDER_LAB_PROBE_BEGIN -->
+# Blender 5.3.1 공식 MCP 연결 점검
+
+2026-12-12. Blender 제어 방법을 조사하고 공식 Blender Lab MCP v1.0.3을 별도 가상환경과 임시 Blender 창에서 검증했다. 기존 브리찌로 연 원본 `scenes/current.blend`와 디스크 복사본의 활성 장면 `SC_Sea_v002`, 객체 10개, 카메라가 일치했다. 원본 SHA-256 유지.
+
+- MCP 도구 26개를 확인하고 장면·카메라·작업 영역·API 조회, Python 실행, 화면 캡처, 렌더 등 7개를 호출했다. [재현 방법과 판단 근거](../workflows/blender-lab/README.md).
+- 결과는 `outputs/blender-lab/20261212-122715-471752/`에 보관한다. 썸네일 호출이 이 장면에서는 1920×1080을 출력했다. 빠른 확인에는 뷰포트 캡처를 우선한다.
+- 공식 MCP 점검 세션은 종료했고 전역 설정은 유지했다. 다음 제작에서는 원본을 변경할 때 브리찌의 백업과 작업 이력을 활용하고, 공식 MCP가 필요하면 저장된 복사본에서 별도로 실행할 수 있다.
+
+<!-- BLENDER_LAB_PROBE_END -->
+
 <!-- STORYBOOK_CAST_V002_BEGIN -->
 # 현재 보완: 이야기 친구들 20종의 어깨 연결 v002
 
