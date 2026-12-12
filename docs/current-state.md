@@ -1,3 +1,14 @@
+<!-- BRIJJI_MCP_BEGIN -->
+# 브리찌와 공식 Blender Lab MCP 통합
+
+2026-12-12. 기존 명칭 **브리찌**를 유지하고 Codex에 `brijji`를 등록했다. [현재 사용법](brijji.md). 기존 CLI와 MCP가 같은 작업 창과 파일 큐를 사용한다.
+
+- Windows Blender 5.3.1에서 저장된 MCP 명령으로 17개 도구를 호출했다. 장면 `SC_Sea_v002`, 카메라 `SC_Sea_Camera.001`, 객체 10개. 원본 `scenes/current.blend`와 기존 미리보기 기록의 해시가 유지됐다. 실제 창 캡처와 결과는 `outputs/brijji/20261212-130921/`에 있다.
+- 나머지 2개 도구는 별도 프로젝트에서 큐브 이동, 백업·저장·해상도 복원으로 검증했다. 실제 Blender를 포함한 테스트 61개 통과. 다른 OS와 GPU는 미검증.
+- 다음 작업은 `bridge_status`로 프로젝트를 확인한 뒤 `get_scene`으로 시작한다. 재연결 전 창은 열려 있어도 제어 대상에서 제외된다. MCP 목록이 아직 갱신되지 않은 채팅에서는 `scripts/brijji.py`로 같은 서버를 호출한다.
+
+<!-- BRIJJI_MCP_END -->
+
 <!-- BLENDER_LAB_PROBE_BEGIN -->
 # Blender 5.3.1 공식 MCP 연결 점검
 

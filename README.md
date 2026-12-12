@@ -4,7 +4,7 @@
 
 선택 기능인 **Model Auto Routing**은 자연어 요청에 Luna / Sol / Astra를 배정하고 실패 시 제한된 재시도·승급을 수행합니다. `python -m router route "Cube를 X축으로 2m 이동"`으로 키 없이 판단을 확인할 수 있습니다. 실제 실행은 `python -m router run "요청"`과 `OPENAI_API_KEY`가 필요합니다. 기존 브리찌 명령은 그대로 유지하며 현재 Codex 대화의 모델을 바꾸는 기능은 아닙니다. [사용법·설정·검증 범위](docs/model-routing.md)를 참고하세요.
 
-사용자 지정 이름은 **브리찌**입니다. “브리찌로 … 해줘”라고 요청하면 이 연결 도구를 사용합니다. 명칭과 기억할 규칙은 [프로젝트 메모리](docs/memory/MEMORY.md)에 보관하고, Codex 메모리와 함께 기록합니다.
+사용자 지정 이름은 **브리찌**입니다. “브리찌로 … 해줘”라고 요청하면 Codex MCP `brijji`로 같은 작업 창을 제어합니다. 공식 Blender Lab의 화면 캡처·장면 분석·문서 조회와 기존 백업·저장·렌더를 함께 사용합니다. [MCP 설정과 사용법](docs/brijji.md)과 [프로젝트 메모리](docs/memory/MEMORY.md)를 참고하세요. 기존 CLI도 그대로 사용할 수 있습니다.
 
 ## 이 PC에서 시작
 
@@ -18,7 +18,7 @@ Codex에서 이 폴더를 프로젝트로 열고 다음처럼 요청하세요.
 
 ## 다른 Windows PC에서 Git clone 후
 
-1. Blender를 설치합니다. 현재 검증 버전은 **5.2.1 LTS**이며 재현성을 위해 같은 버전을 권장합니다. Blender 실행 파일 자체는 저장소에 넣지 않습니다.
+1. Blender를 설치합니다. 기존 CLI는 **5.2.1 LTS**, MCP 통합과 CLI는 Windows의 **5.3.1**에서 확인했습니다. Blender 실행 파일 자체는 저장소에 넣지 않습니다.
 2. `git clone https://github.com/wooguylee/CodexBlender.git`으로 저장소를 clone하고 Codex에서 해당 폴더를 엽니다.
 3. `Start-Blender.cmd`를 더블클릭하거나 Codex에 “AGENTS.md를 읽고 연결해서 현재 작업을 이어줘”라고 요청합니다.
 4. 자동 탐색이 실패하면 `blender.local.example.json`을 `blender.local.json`으로 복사하고 그 PC의 `blender_executable` 경로로 수정합니다. 또는 `BLENDER_EXECUTABLE` 환경변수를 지정합니다.
@@ -52,7 +52,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/blender.ps1 stop
 
 `run`/`preview`의 대기 기본값은 180초입니다. 큰 작업은 `--timeout 600`처럼 늘릴 수 있습니다. 타임아웃 응답에는 작업 ID와 결과 경로가 표시되며 작업이 계속 진행될 수 있으므로 같은 명령을 다시 보내지 마세요. `status`로 상태를 보고 해당 `result.json`을 확인합니다. 렌더 중 `busy`의 갱신 시각이 오래되어도 즉시 연결 장애라고 판단하지 않습니다.
 
-`run --no-preview`는 백업과 저장을 유지하면서 렌더만 생략합니다. `scene`은 조회만 합니다. `save`는 저장만 하며 미리보기를 생성하지 않습니다.
+`run --no-preview`는 백업과 저장을 유지하면서 렌더만 생략합니다. `scene`은 조회만 합니다. `save`는 저장만 하며 미리보기를 생성하지 않습니다. CLI `preview --max-side 960`은 긴 변을 최대 960픽셀로 제한합니다. CLI 기본값은 기존 크기이며 MCP `preview`는 기본 960픽셀입니다.
 
 ## 폴더
 

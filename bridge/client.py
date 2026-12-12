@@ -54,6 +54,17 @@ def connection():
         return None
 
 
+def status():
+    current = connection()
+    result = {'ok': True, 'connected': bool(current)}
+    if current:
+        result.update(current)
+        status_file = RUNTIME / 'sessions' / current['session'] / 'status.json'
+        if status_file.exists():
+            result['worker'] = read_json(status_file)
+    return result
+
+
 def start(args):
     with FileLock(RUNTIME / 'start.lock'):
         current = connection()
@@ -102,6 +113,8 @@ def send(args):
     current = connection()
     if not current:
         raise RuntimeError('No project Blender connection. Run start first.')
+    if args.command == 'lab' and not current.get('lab_queries'):
+        raise RuntimeError('Reconnect the project bridge to load the Blender Lab worker.')
     session_dir = RUNTIME / 'sessions' / current['session']
     # One outstanding client at a time, including rendering. Blender also serializes its queue.
     with FileLock(RUNTIME / 'submit.lock'):
@@ -131,6 +144,10 @@ def send(args):
             request['source'] = script.relative_to(ROOT).as_posix()
         if target:
             request['file'] = target.relative_to(ROOT).as_posix()
+        if args.command == 'lab':
+            request.update(tool=args.tool, arguments=args.arguments)
+        if args.command == 'preview' and getattr(args, 'max_side', 0):
+            request['max_side'] = args.max_side
         write_json(job_dir / 'request.json', request)
         write_json(session_dir / 'queue' / (job_id + '.json'), request)
         result_file = job_dir / 'result.json'
@@ -170,6 +187,8 @@ def main():
             p.add_argument('--no-preview', action='store_true')
         if name == 'save':
             p.add_argument('--file', default='scenes/current.blend')
+        if name == 'preview':
+            p.add_argument('--max-side', type=int, default=0, help='Limit longest edge in pixels (0: original)')
     args = parser.parse_args()
     try:
         if args.command == 'doctor':
@@ -179,13 +198,7 @@ def main():
             result = {'ok': True, 'root': str(ROOT), 'blender': str(blender), 'version': version,
                       'python': sys.version.split()[0], 'transport': 'project-local files; no network server'}
         elif args.command == 'status':
-            current = connection()
-            result = {'ok': True, 'connected': bool(current)}
-            if current:
-                result.update(current)
-                status_file = RUNTIME / 'sessions' / current['session'] / 'status.json'
-                if status_file.exists():
-                    result['worker'] = read_json(status_file)
+            result = status()
         elif args.command == 'start':
             result = start(args)
         else:

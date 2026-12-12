@@ -29,13 +29,13 @@
 
 사용자 명명일: 2026-09-10.
 
-**브리찌**는 이 프로젝트의 **Codex–Blender 로컬 제어 브리지**를 뜻한다. Blender Python API(`bpy`), 프로젝트 내부 파일 큐 IPC, Blender 타이머(`bpy.app.timers`)를 사용한다.
+2026-12-12 사용자 지시로 공식 Blender Lab MCP 도구를 통합한 뒤에도 **브리찌**라는 별칭을 계속 사용한다. Codex MCP 등록명은 `brijji`다. 기존 CLI와 함께 단일 프로젝트 파일 큐, Blender 메인 스레드 타이머와 Python API(`bpy`)를 사용한다. [연결과 재설치](../brijji.md)
 
 사용자가 “브리찌로 컵을 만들어줘”, “브리찌를 이용해서 색을 바꿔줘”라고 지시하면 이 도구를 통한 Blender 작업 요청으로 해석한다.
 
 1. `AGENTS.md`, `README.md`, 이 메모리와 `docs/current-state.md`를 확인한다.
-2. 실제 프로젝트 루트에서 `scripts/blender.ps1 status`로 연결을 확인하고 필요하면 `start`한다. `scene`으로 현재 장면을 조회한다.
-3. 승인된 요청 범위의 제작 코드를 `workflows/`에 저장하고 `run --script ...`로 실행한다.
+2. `brijji`의 `bridge_status`로 프로젝트와 연결을 확인하고 필요하면 `start_blender`를 호출한다. `get_scene`과 Blender Lab 조회·캡처로 대상과 화면을 확인한다.
+3. 승인된 제작 코드를 `workflows/`에 저장하고 `run_workflow`로 실행한다. 도구가 안 보이면 `scripts/brijji.py` 또는 기존 `scripts/blender.ps1`을 쓴다. 대기 중인 명령을 다른 경로로 재제출하지 않는다.
 4. 변경 전 백업, 원본 저장, 미리보기 확인과 프로젝트 내 결과 보존 규칙을 따른다. 사용자에게 중간 결과를 보여준다.
 
-이미 승인된 작업은 반복 확인 없이 진행한다. 명칭 지정만으로 무관한 삭제·외부 업로드 등까지 허용되는 것은 아니다. 브리찌는 MCP나 마우스 자동화의 별칭이 아니다.
+이미 승인된 작업은 반복 확인 없이 진행한다. 명칭 지정만으로 무관한 삭제·외부 업로드 등까지 허용되는 것은 아니다. 마우스 자동화 없이 제어한다.

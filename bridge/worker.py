@@ -29,6 +29,7 @@ class Worker:
         self.active = None
         write_json(self.runtime / 'connection.json', {
             'session': session, 'pid': os.getpid(), 'blender': bpy.app.version_string,
+            'lab_queries': True,
             'background': bpy.app.background, 'root': str(self.root),
             'started_at': datetime.now(timezone.utc).isoformat()})
         self.status('ready')
@@ -50,26 +51,37 @@ class Worker:
 
     def scene(self):
         scene = bpy.context.scene
-        return {'name': scene.name, 'file': bpy.data.filepath,
+        return {'name': scene.name, 'file': bpy.data.filepath, 'dirty': bpy.data.is_dirty,
                 'camera': scene.camera.name if scene.camera else None,
                 'engine': scene.render.engine,
                 'objects': [{'name': o.name, 'type': o.type,
                              'location': list(o.location), 'scale': list(o.scale),
                              'dimensions': list(o.dimensions)} for o in scene.objects]}
 
-    def preview(self, folder):
+    def preview(self, folder, max_side=0):
         scene = bpy.context.scene
         if scene.camera is None:
             raise RuntimeError('No active camera. Add a camera in a workflow and request preview again.')
         render = scene.render
-        previous = (render.filepath, render.image_settings.file_format, render.use_file_extension)
+        if max_side and not 64 <= max_side <= 8192:
+            raise ValueError('max_side must be 0 or between 64 and 8192')
+        previous = (render.filepath, render.image_settings.file_format, render.use_file_extension,
+                    render.resolution_x, render.resolution_y, render.resolution_percentage)
         try:
+            width, height, percent = previous[3:]
+            if max_side and max(width, height) * percent > max_side * 100:
+                scale = max_side / max(width, height)
+                render.resolution_x = max(4, round(width * scale))
+                render.resolution_y = max(4, round(height * scale))
+                render.resolution_percentage = 100
             render.filepath = str(folder / 'preview.png')
             render.image_settings.file_format = 'PNG'
             render.use_file_extension = True
             bpy.ops.render.render(write_still=True)
         finally:
-            render.filepath, render.image_settings.file_format, render.use_file_extension = previous
+            render.filepath, render.image_settings.file_format, render.use_file_extension = previous[:3]
+            if max_side:
+                render.resolution_x, render.resolution_y, render.resolution_percentage = previous[3:]
         return self.rel(folder / 'preview.png')
 
     def execute(self, request):
@@ -99,8 +111,12 @@ class Worker:
                             result['preview'] = self.preview(folder)
                     elif action == 'scene':
                         result['scene'] = self.scene()
+                    elif action == 'lab':
+                        import blender_lab
+                        result['data'] = blender_lab.inspect(
+                            self.root, folder, request['tool'], request['arguments'])
                     elif action == 'preview':
-                        result['preview'] = self.preview(folder)
+                        result['preview'] = self.preview(folder, request.get('max_side', 0))
                     elif action == 'save':
                         destination = project_path(self.root, request['file'])
                         if destination.suffix.lower() != '.blend':
@@ -172,6 +188,8 @@ def main():
         finally:
             worker.lock.__exit__(None, None, None)
     else:
+        # The first-run splash can obscure screenshots in a factory-startup session.
+        bpy.context.preferences.view.show_splash = False
         bpy.app.timers.register(worker.tick, first_interval=.25, persistent=True)
 
 
