@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>햇살 한 칸 · 거실 채광 비교</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#232e2b;font:15px/1.55 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.035em}
+main{max-width:1530px;margin:auto;padding:26px 3.5vw}
+header,.row,nav,.choice,.legend,.line{display:flex;align-items:center;gap:10px}
+header,.row,.line{justify-content:space-between}
+header{margin-bottom:24px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:21px;display:flex;align-items:center;gap:12px;letter-spacing:-.07em}
+h1:before{content:"";width:32px;height:32px;border-radius:18px 18px 4px 4px;background:linear-gradient(130deg,#dfa468 40%,#f3d6a7 41% 54%,#3d625b 55%)}
+.quiet,.legend,footer{font-size:13px;color:#616d67}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:22px}
+.view{position:relative;border-radius:18px;overflow:hidden;background:#26332f;isolation:isolate}
+canvas{width:100%;aspect-ratio:1.59;display:block;touch-action:pan-y;cursor:ew-resize}
+button,select{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;border-radius:9px;border:1px solid #dddeda;background:#fff;padding:8px 12px;font-weight:560}
+button:hover,select:hover{border-color:#63847c}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dd975c;outline-offset:2px}
+button[aria-pressed=true]{background:#244b41;color:white;border-color:#244b41}
+nav,.stamp{position:absolute;left:18px;border-radius:11px;padding:5px;background:#15221cc9;color:#fff;backdrop-filter:blur(14px)}
+nav{bottom:17px;gap:2px}
+nav button{background:transparent;padding:7px 14px;color:#fff;border:0;border-radius:7px;font-size:13px}
+nav button[aria-pressed=true]{color:#1f3b34;background:#fff}
+.stamp{top:18px;padding:7px 11px;font-size:13px;pointer-events:none}
+.stamp.custom{background:#873d16ed}
+.panel{padding:22px;background:#fff;border:1px solid #e4e5df;border-radius:18px}
+.stack{display:flex;flex-direction:column;gap:19px}
+h2{font-size:16px;letter-spacing:-.04em}
+.time{font-size:31px;font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-weight:620}
+.number{font-size:23px;font-weight:660;font-variant-numeric:tabular-nums}
+.time small,.number small{font-size:13px;font-weight:500;color:#6a746f}
+.choice{gap:5px;flex-wrap:wrap}
+.choice button{flex:1;white-space:nowrap;font-size:13px;padding:9px 7px}
+.line{font-size:14px;font-weight:550}
+.check{display:flex;cursor:pointer;justify-content:space-between;align-items:center;gap:6px}
+.check input{appearance:none;margin:0;background:#d6dcd7;border-radius:16px;width:40px;height:24px;cursor:pointer;flex:none}
+.check input:checked{background:#295d4f}
+.check input:before{content:"";display:block;width:18px;height:18px;border-radius:50%;margin:3px;background:#fff;box-shadow:0 1px 3px #0002}
+.check input:checked:before{transform:translateX(16px)}
+hr{width:100%;margin:0;border:0;border-top:1px solid #e6e7e1}
+input[type=range]{appearance:none;width:100%;margin:8px 0;background:transparent;height:26px;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:8px;background:var(--track,#dbe1d9)}
+input[type=range]::-moz-range-track{height:7px;border-radius:8px;background:var(--track,#dbe1d9)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;border:3px solid white;background:#275547;box-shadow:0 0 0 1px #193b3380;margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;background:#275547;border-radius:50%;border:3px solid white}
+.measure{display:grid;grid-template-columns:1fr 1fr 1.35fr;margin:18px 0 12px}
+.measure>div{padding-left:20px;border-left:1px solid #dbddd6}
+.measure>div:first-child{padding-left:0;border:0}
+.measure p{margin-top:2px}
+.eyebrow{color:#566a60;font-size:13px;font-weight:600}
+#beamText{background:#e6ece4;border-radius:12px;padding:12px 15px;color:#26473e;min-height:44px;font-size:14px}
+select{font-size:14px;padding:7px 10px}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.picker select{width:100%;margin-top:6px}
+.pill{color:#395e54;background:#edf2ed;padding:5px 11px;border:0;font-size:13px}
+footer{margin:18px 0 6px;max-width:1000px}
+a{color:inherit}
+#error{color:white;padding:1em;position:absolute;inset:0;background:#253d38;z-index:3}
+@media(min-width:1500px){main{padding:32px}}
+@media(max-width:1040px){.columns{grid-template-columns:minmax(0,1fr) 285px;gap:14px}.panel{padding:14px}.number{font-size:20px}.measure>div{padding-left:10px}}
+@media(max-width:860px){main{padding:16px}.columns{display:flex;flex-direction:column}header{margin-bottom:14px}.stack{gap:13px}.panel{padding:18px}.measure{margin-top:14px}.measure>div{padding-left:8px}.legend{font-size:12px}.number{font-size:18px}#beamText{padding:10px}.measure p{font-size:12px}.eyebrow{font-size:12px}nav{left:8px;bottom:8px;gap:0;padding:3px}nav button{padding:6px 9px;font-size:12px}.stamp{left:8px;top:8px;font-size:12px;padding:5px 8px}.measure .quiet{font-size:11px}canvas{aspect-ratio:1.35}}
+</style>
+<main>
+  <header><h1>햇살 한 칸</h1><div class="quiet">서울 · 가상 거실 &nbsp; / &nbsp; 가로 5.6 m × 깊이 5.2 m &nbsp; / &nbsp; 천장 2.45 m</div></header>
+  <div class="columns">
+    <section>
+      <div class="view">
+        <canvas id="room" aria-label="가상 거실의 실시간 빛과 그림자. 좌우로 끌어 시선을 돌릴 수 있습니다."></canvas>
+        <span class="stamp" id="mode">현황 예시</span>
+        <nav id="camera" aria-label="시점"><button>거실 입구</button><button>소파 쪽</button><button>위에서</button></nav>
+        <div id="error" hidden></div>
+      </div>
+      <p id="hint" class="quiet" style="margin-top:10px"></p>
+      <div class="measure">
+        <div><span class="eyebrow">태양 고도</span><div class="number" id="sunAlt"></div><p class="quiet" id="sunAz"></p></div>
+        <div><span class="eyebrow">달 고도</span><div class="number" id="moonAlt"></div><p class="quiet" id="phase"></p></div>
+        <div><span class="eyebrow" id="source"></span><div class="number" id="reach"></div><p class="quiet">빈방 바닥 최장 거리</p></div>
+      </div>
+      <p id="beamText" aria-live="polite"></p>
+    </section>
+    <aside class="panel stack">
+      <div class="row"><h2>시간별 채광</h2><span class="quiet">2026년 · 한국 시간</span></div>
+      <div class="choice" id="dates" role="group" aria-label="날짜"><button>3.20</button><button>6.21</button><button>9.26</button><button>12.22</button></div>
+      <div>
+        <div class="row"><output for="time" id="clock" class="time"></output><button class="pill" id="full">보름달 보기</button></div>
+        <input id="time" type="range" min="0" max="95" value="48" aria-label="시각 15분 단위">
+        <div class="row legend"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>
+      </div>
+      <label class="line">거실 창 방향<select id="facing"><option value="90">동향</option><option value="135">남동향</option><option value="180" selected>남향</option><option value="225">남서향</option><option value="270">서향</option><option value="0">북향</option></select></label>
+      <label class="check line">앞 동 <span class="quiet">거리 20 m · 높이차 15 m</span><input type="checkbox" id="block"></label>
+      <label class="check line">실내 조명<input type="checkbox" id="lamp"></label>
+      <hr>
+      <div class="row"><h2>가상 인테리어</h2><button id="reset" class="pill">현황 복원</button></div>
+      <div class="picker">
+        <label class="eyebrow">바닥<select id="floor"><option>내추럴 오크</option><option>월넛</option><option>석재 타일</option></select></label>
+        <label class="eyebrow">벽면<select id="wall"><option>웜 화이트</option><option>세이지</option><option>그레이지</option></select></label>
+      </div>
+      <div>
+        <label class="line" for="offset">창에서 소파까지 <output id="distance"></output></label>
+        <input type="range" min="30" max="225" step="5" value="90" id="offset">
+        <label class="check line">가구와 러그 표시<input type="checkbox" id="furnished" checked></label>
+      </div>
+    </aside>
+  </div>
+  <footer>가상 공간과 예시 전망입니다. 창문, 창틀, 앞 동을 통과하는 빛의 경로를 계산하며 거리는 창면에서 안쪽으로 잽니다. 화면 밝기와 야간 노출은 시각화용이며 실제 조도나 일조 시간을 보증하지 않습니다. 천체 위치는 <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noreferrer">NASA JPL Horizons</a>의 서울 기준 수치입니다.</footer>
+</main>
+<script src="sky.js"></script>
+<script src="lighting.js"></script>
+<script src="interior.js"></script>
+<script src="viewer.js"></script>
+</html>

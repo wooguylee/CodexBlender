@@ -1,3 +1,15 @@
+<!-- APARTMENT_LIGHT_BEGIN -->
+# 실측 주택 체험과 웹 채광 시안
+
+2026-12-12. 실측에 맞춘 아파트·주택 꾸미기, 해와 달의 채광, 부동산 매물 안내를 새 목표로 잡았다. [최신 제안](real-home.md)과 [브라우저 시안 실행·검증](../workflows/apartment-light/README.md)을 참고한다.
+
+- 서울 가상 거실을 웹에서 구성했다. JPL Horizons의 2026년 네 날짜 천체 위치와 시간별 창·앞 동 차폐, 마감 교체, 평면에서 탁자와 소파 이동, 복원을 구현했다. 단일 파일 `outputs/apartment-light/sunlit-apartment-v001.html`, 화면 비교 `outputs/apartment-light/comparison.png`.
+- 4,608개 방향 조합과 기준 거리 검사, Windows Chrome에서 원본 페이지와 단일 파일의 동작을 확인했다. 대기·유리·간접광·야간 노출 등은 단순화했으며 조도나 실제 매물의 일조를 보증하지 않는다. 휴대폰 실기기는 미검증이다.
+- 브리찌에서 `scenes/current.blend`의 장면 `SC_Sea_v002`와 카메라 `SC_Sea_Camera.001`을 조회했다. 원본과 최신 미리보기 기록의 해시는 유지했다. 시안은 웹 전용이며 실제 주택 자료나 Blender 모델은 아직 사용하지 않았다.
+- 다음 단계는 한 세대의 평면도와 실측, 진북 기준 창 방향, 앞 동의 거리와 높이, 현장 사진을 확보한 뒤 별도 Blender 원본에서 거실 및 인접 방을 제작해 실제 치수·그림자와 비교하는 것이다.
+
+<!-- APARTMENT_LIGHT_END -->
+
 <!-- WEB_ROOM_PROPOSAL_BEGIN -->
 # 웹 집 꾸미기 게임 제작 방식 검토
 
