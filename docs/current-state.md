@@ -1,3 +1,14 @@
+<!-- WEB_ROOM_PROPOSAL_BEGIN -->
+# 웹 집 꾸미기 게임 제작 방식 검토
+
+2026-12-12. 브리찌로 가구를 만들고 웹에서 배치하는 [햇살 한 칸 제안서](web-room-proposal.md)를 작성했다. 방 크기와 스타일, 품목은 제안 단계다.
+
+- 브리찌와 Blender 5.3.1 연결, glTF 내보내기 옵션을 확인했다. 원본 `scenes/current.blend`의 활성 장면은 `SC_Sea_v002`, 카메라는 `SC_Sea_Camera.001`이었다. 장면은 조회만 했고 원본과 `outputs/latest.json`의 SHA-256이 그대로다.
+- 대화용 배치 시안에서 화분을 창가에 놓으면 꽃이 핀다. Windows Chrome에서 선택·이동, 겹침과 경계 차단, 러그 위 배치, 90도 회전 4회, 되돌리기를 확인했다. 320px 너비에서 터치 입력도 모의 확인했다. 로컬 검사 자료는 `outputs/web-room-proposal/`에 있다.
+- 다음 제작 단계는 별도 작업 원본에서 소파 한 점을 GLB로 내보내 Three.js에서 크기·접지·회전·색상 변경을 검증하는 것이다. 실제 GLB와 게임은 아직 제작하지 않았고 휴대폰 실기기 성능, 배치 저장 복구는 미검증이다.
+
+<!-- WEB_ROOM_PROPOSAL_END -->
+
 <!-- BRIJJI_MCP_BEGIN -->
 # 브리찌와 공식 Blender Lab MCP 통합
 
